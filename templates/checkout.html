@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  {% if order %}
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card border shadow-sm p-4 p-md-5">
+          <h1 class="h2 fw-bold mb-2">Order Confirmed</h1>
+          <p class="text-muted mb-4">
+            Thank you, <strong>{{ order.full_name }}</strong>. Your order <strong>#{{ order.id }}</strong> has been received.
+          </p>
+
+          <div class="mb-4">
+            <p class="mb-1"><strong>Email:</strong> {{ order.email }}</p>
+            <p class="mb-1"><strong>Phone:</strong> {{ order.phone_number }}</p>
+            <p class="mb-1"><strong>Shipping Address:</strong> {{ order.shipping_address }}</p>
+            <p class="mb-0"><strong>Total Paid:</strong> ${{ order.total_amount }}</p>
+          </div>
+
+          <hr>
+
+          <h2 class="h5 fw-bold mt-3 mb-3">Artworks in This Order</h2>
+          <ul class="list-group list-group-flush mb-4">
+            {% for item in order.orderitem_set.all %}
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span>{{ item.product.name }}</span>
+                <span class="fw-semibold">${{ item.price }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <a href="{% url 'home' %}" class="btn btn-outline-dark">Back to Shop</a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="mb-4">
+      <h1 class="h2 fw-bold mb-1">Checkout</h1>
+      <a href="{% url 'cart' %}" class="text-decoration-none text-muted small">&larr; Back to cart</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card border shadow-sm p-4">
+          <h2 class="h5 fw-bold mb-3">Shipping &amp; Contact Details</h2>
+
+          <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+              <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                  {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                  <div class="text-danger small mt-1">
+                    {{ field.errors }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            <!-- Card payment element / fields will go here when integrated -->
+
+            <button type="submit" class="btn btn-dark px-4 py-2 mt-2">
+              Complete Order
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card border shadow-sm p-4">
+          <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+
+          <ul class="list-group list-group-flush mb-3">
+            {% for product in products %}
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                <span>{{ product.name }}</span>
+                <span>${{ product.price }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="d-flex justify-content-between align-items-center border-top pt-3">
+            <span class="fw-bold">Total</span>
+            <span class="fs-5 fw-bold">${{ total }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

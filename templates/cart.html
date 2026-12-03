@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 fw-bold mb-0">Your Cart</h1>
+        <a href="{% url 'home' %}" class="btn btn-outline-dark btn-sm">Continue Shopping</a>
+      </div>
+
+      {% if products %}
+        <div class="card border shadow-sm mb-4">
+          <div class="list-group list-group-flush">
+            {% for product in products %}
+              <div class="list-group-item py-3 px-4 d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="rounded border" style="width: 72px; height: 72px; object-fit: cover;">
+                  {% endif %}
+                  <div>
+                    <a href="{% url 'productdetail' product.pk %}" class="fw-bold text-dark text-decoration-none fs-5">
+                      {{ product.name }}
+                    </a>
+                    <div class="text-muted">${{ product.price }}</div>
+                  </div>
+                </div>
+
+                <a href="{% url 'removefromcart' product.pk %}" class="btn btn-outline-dark btn-sm">
+                  Remove
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="card border shadow-sm">
+          <div class="card-body p-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+            <div>
+              <span class="text-muted me-2">Total:</span>
+              <span class="fs-4 fw-bold">${{ total }}</span>
+            </div>
+            <a href="{% url 'checkout' %}" class="btn btn-dark px-4 py-2">
+              Proceed to Checkout
+            </a>
+          </div>
+        </div>
+      {% else %}
+        <div class="card border text-center p-5">
+          <p class="text-muted mb-3">Your cart is currently empty.</p>
+          <div>
+            <a href="{% url 'home' %}" class="btn btn-outline-dark">Browse Artworks</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

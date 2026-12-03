@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local SQLite database
+db.sqlite3
+
+# Secret passwords and API keys
+.env
+
+# Collected static files 
+staticfiles/
